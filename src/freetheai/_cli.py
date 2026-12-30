@@ -186,7 +186,9 @@ def _backup(path: Path) -> None:
 def _write_text(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(path.name + ".freetheai.tmp")
-    tmp.write_text(text, encoding="utf-8", newline="\n")
+    # Path.write_text has no newline argument before Python 3.10.
+    with tmp.open("w", encoding="utf-8", newline="\n") as file:
+        file.write(text)
     if os.name != "nt":
         tmp.chmod(0o600)
     os.replace(tmp, path)

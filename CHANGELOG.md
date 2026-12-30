@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 (2026-12-30)
+
+- Fixed `freetheai init` on Python 3.9, where it stopped before writing the settings file.
+- The docs now say that a key works with every live provider.
+
 ## 0.2.0 (2026-11-23)
 
 - New `freetheai` command. `freetheai init` sets up Claude Code or Codex CLI to use FreeTheAI: it checks your key with the API, backs up the tool's settings, and changes only FreeTheAI's own entries (`--remove` takes them out again). `freetheai whoami` shows the key's balance and spend.
